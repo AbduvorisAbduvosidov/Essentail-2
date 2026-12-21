@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>VocabList – UNIT-1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f9ff;--surface:#fff;--surface2:#f0f2ff;--border:#e2e5f0;--text:#1a1d2e;--text2:#5a5f7a;--text3:#9096b2;--accent:#3b5bdb;--accent-light:#e8edff;--green:#2f9e44;--green-bg:#ebfbee;--red:#e03131;--red-bg:#fff5f5;--yellow:#f59f00;--radius:12px;--shadow:0 4px 20px rgba(59,91,219,.1)}
+[data-theme=dark]{--bg:#0f1117;--surface:#181c2a;--surface2:#1e2338;--border:#2a2f45;--text:#e8eaff;--text2:#9097b8;--text3:#5c6285;--accent:#5c7cfa;--accent-light:#1a2050;--green:#51cf66;--green-bg:#0f2e15;--red:#ff6b6b;--red-bg:#2d0f0f;--yellow:#fcc419}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6;-webkit-tap-highlight-color:transparent}
+button{font-family:'Inter',sans-serif;cursor:pointer;border:none;font-size:14px;font-weight:500;border-radius:10px;transition:all .15s;display:inline-flex;align-items:center;gap:6px;padding:8px 18px}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 2px 10px rgba(59,91,219,.3)}
+.btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--accent-light);color:var(--accent)}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}
+.btn-ghost:hover{background:var(--surface2)}
+
+/* Header */
+.hdr{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
+.hdr-title{font-size:15px;font-weight:700;color:var(--accent)}
+.hdr-sub{font-size:12px;color:var(--text3);margin-top:2px}
+
+/* Home screen */
+.home-wrap{max-width:480px;margin:0 auto;padding:28px 20px}
+.hero{text-align:center;padding:32px 0 24px}
+.hero-icon{font-size:48px;margin-bottom:12px}
+.hero-title{font-size:22px;font-weight:700;margin-bottom:6px}
+.hero-sub{font-size:14px;color:var(--text2)}
+.progress-overview{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.prog-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.prog-label{font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px}
+.prog-val{font-size:16px;font-weight:700;color:var(--accent)}
+.prog-bar{height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),#748ffc);border-radius:4px;transition:width .5s ease}
+.activity-cards{display:grid;gap:12px}
+.act-card{border:none;border-radius:16px;padding:18px 20px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:space-between;text-align:left;color:#fff}
+.act-card:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.act-card.locked{opacity:.5;cursor:not-allowed}
+.act-card-study{background:linear-gradient(135deg,#00bcd4,#0097a7)}
+.act-card-quiz{background:linear-gradient(135deg,#e53935,#c62828)}
+.act-card-type{background:linear-gradient(135deg,#8e44ad,#6c3483)}
+.act-icon{font-size:26px;margin-bottom:4px}
+.act-name{font-size:15px;font-weight:700;color:#fff}
+.act-desc{font-size:12px;color:rgba(255,255,255,.85);margin-top:2px}
+.act-stars{display:flex;gap:3px;margin-top:6px}
+.star{font-size:18px;color:rgba(255,255,255,.4);transition:color .3s}
+.star.earned{color:#ffd700}
+.act-arr{font-size:22px;color:rgba(255,255,255,.7)}
+
+/* Word list panel */
+.word-details-toggle{text-align:center;margin:16px 0 0;font-size:13px;color:var(--accent);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border:1px dashed var(--border);border-radius:10px}
+.word-details-panel{display:none;margin-top:12px}
+.word-star-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.word-star-row{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:all .15s}
+.word-star-row:hover{border-color:var(--accent);background:var(--accent-light)}
+.wsr-en{font-size:13px;font-weight:600;color:var(--text)}
+.wsr-stars{display:flex;gap:2px;font-size:13px}
+.wsr-star{color:var(--border2)}
+.wsr-star.earned{color:var(--yellow)}
+/* GIF motivation zone */
+.gif-zone{margin:12px 0;text-align:center}
+.gif-zone img{max-width:100%;border-radius:12px;max-height:200px;object-fit:cover}
+.gif-upload-area{border:2px dashed var(--border2);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:all .2s;color:var(--text3);font-size:13px}
+.gif-upload-area:hover{border-color:var(--accent);background:var(--accent-light);color:var(--accent)}
+.gif-upload-area input{display:none}
+
+/* Study screen — word grid */
+.screen{display:none;min-height:100vh;flex-direction:column}
+.screen.active{display:flex}
+.screen-body{flex:1;padding:20px;max-width:560px;margin:0 auto;width:100%}
+.study-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
+.study-word-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.study-word-card{background:var(--surface);border:2px solid #3cb371;border-radius:16px;padding:14px 16px;cursor:pointer;transition:all .18s;text-align:center}
+.study-word-card:hover{background:#e8fff2;border-color:#27a05a;transform:translateY(-2px);box-shadow:0 4px 16px rgba(44,160,88,.18)}
+.swc-en{font-size:15px;font-weight:700;color:#1a6b3a}
+.swc-tr{font-size:13px;color:#4a7a5a;margin-top:4px}
+.swc-stars{display:flex;justify-content:center;gap:2px;font-size:14px;margin-top:6px}
+.swc-star{color:#ccc}
+.swc-star.earned{color:#f59f00}
+/* Word detail modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.hidden{display:none}
+.modal-box{background:var(--surface);border-radius:20px;padding:28px 24px;max-width:420px;width:100%;box-shadow:0 16px 48px rgba(0,0,0,.25);position:relative}
+.modal-close{position:absolute;top:14px;right:16px;font-size:20px;background:none;border:none;cursor:pointer;color:var(--text3);padding:4px 8px;border-radius:8px}
+.modal-close:hover{background:var(--surface2)}
+.modal-word{font-size:26px;font-weight:800;color:var(--accent);margin-bottom:6px}
+.modal-meta{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.modal-pos{background:var(--accent-light);color:var(--accent);font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+.modal-ipa{font-family:monospace;font-size:15px;color:var(--text3)}
+.modal-listen{background:var(--surface2);border:1px solid var(--border);color:var(--text);font-size:13px;padding:5px 12px;border-radius:20px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.modal-listen:hover{background:var(--accent-light);color:var(--accent)}
+.modal-tr{font-size:20px;font-weight:700;color:#8e44ad;margin-bottom:14px}
+.modal-example{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 14px;font-size:14px;color:var(--text2);cursor:pointer;margin-bottom:8px}
+.modal-example:hover{background:var(--accent-light)}
+.modal-example .hl{font-weight:700;color:var(--accent)}
+.modal-hint{font-size:11px;color:var(--text3);text-align:center;margin-bottom:12px}
+.modal-stars-line{text-align:center;font-size:18px;color:var(--yellow)}
+/* Completion */
+.complete-screen{text-align:center;padding:48px 24px}
+.complete-icon{font-size:64px;margin-bottom:16px}
+.complete-title{font-size:26px;font-weight:700;margin-bottom:8px}
+.complete-sub{font-size:16px;color:var(--text2);margin-bottom:32px}
+.stars-display{display:flex;justify-content:center;gap:8px;font-size:36px;margin-bottom:32px}
+/* Top progress bar */
+.top-bar{height:3px;background:var(--border);position:relative}
+.top-bar-fill{position:absolute;left:0;top:0;height:100%;background:var(--accent);transition:width .4s}
+/* Theme toggle in header */
+.theme-btn-sm{background:transparent;border:1px solid var(--border);color:var(--text2);padding:5px 10px;font-size:12px;border-radius:8px}
+.quiz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.quiz-progress-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:20px}
+.quiz-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .4s}
+.quiz-prompt{font-size:16px;color:var(--text2);margin-bottom:6px}
+.quiz-word{font-size:30px;font-weight:700;color:var(--text);margin-bottom:24px}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.opt{background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;cursor:pointer;text-align:left;font-size:14px;font-weight:500;transition:all .15s;display:flex;align-items:center;gap:8px}
+.opt:hover:not([disabled]){border-color:var(--accent);background:var(--accent-light)}
+.opt.correct{border-color:var(--green)!important;background:var(--green-bg)!important;color:var(--green)!important}
+.opt.wrong{border-color:var(--red)!important;background:var(--red-bg)!important;color:var(--red)!important}
+.opt[disabled]{cursor:not-allowed;opacity:.7}
+.opt-letter{width:24px;height:24px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;color:var(--text3)}
+.opt.correct .opt-letter{background:var(--green);color:#fff}
+.opt.wrong .opt-letter{background:var(--red);color:#fff}
+.quiz-revision-badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--surface2);color:var(--text3)}
+.quiz-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.score-badge{background:var(--accent-light);color:var(--accent);font-size:13px;font-weight:600;padding:6px 14px;border-radius:20px}
+/* Typing */
+.type-input-row{display:flex;gap:8px;margin-bottom:12px;align-items:center}
+.type-input{flex:1;font-size:18px;font-weight:600;padding:12px 16px;border-radius:12px;border:1.5px solid var(--border)}
+.type-input.correct{border-color:var(--green);background:var(--green-bg)}
+.type-input.wrong{border-color:var(--red);background:var(--red-bg)}
+.type-feedback{font-size:14px;min-height:24px;margin-bottom:12px;font-weight:500}
+.type-feedback.correct{color:var(--green)}
+.type-feedback.wrong{color:var(--red)}
+/* Completion screen */
+.complete-screen{text-align:center;padding:48px 24px}
+.complete-icon{font-size:64px;margin-bottom:16px}
+.complete-title{font-size:26px;font-weight:700;margin-bottom:8px}
+.complete-sub{font-size:16px;color:var(--text2);margin-bottom:32px}
+.stars-display{display:flex;justify-content:center;gap:8px;font-size:36px;margin-bottom:32px}
+/* Top progress bar */
+.top-bar{height:3px;background:var(--border);position:relative}
+.top-bar-fill{position:absolute;left:0;top:0;height:100%;background:var(--accent);transition:width .4s}
+/* Theme toggle in header */
+.theme-btn-sm{background:transparent;border:1px solid var(--border);color:var(--text2);padding:5px 10px;font-size:12px;border-radius:8px}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div>
+    <div class="hdr-title">📚 VocabList</div>
+    <div class="hdr-sub">UNIT-1</div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="theme-btn-sm" onclick="toggleTheme()" id="theme-btn">🌙</button>
+    <button class="btn-ghost" style="font-size:13px;padding:6px 12px" onclick="showHome()">🏠 Home</button>
+  </div>
+</header>
+<div class="top-bar"><div class="top-bar-fill" id="top-fill"></div></div>
+
+<!-- HOME SCREEN -->
+<div id="screen-home" class="screen active">
+  <div class="home-wrap">
+    <div class="hero">
+      <div class="hero-icon">📚</div>
+      <div class="hero-title">UNIT-1</div>
+      <div class="hero-sub">20 words · 3 activities · master them all!</div>
+    </div>
+
+    <div class="progress-overview">
+      <div class="prog-row">
+        <span class="prog-label">📊 Your Progress</span>
+        <span class="prog-val" id="home-prog-val">0 / 20</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="home-prog-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="gif-zone" style="margin:12px 0;text-align:center"><img src="data:image/jpeg;base64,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" alt="motivation" style="max-width:100%;border-radius:12px;max-height:200px;object-fit:contain;display:block;margin:0 auto"></div>
+    <div class="word-details-toggle" onclick="toggleWordDetails()" id="word-toggle-btn">▾ View word details</div>
+    <div class="word-details-panel" id="word-details-panel">
+      <div class="word-star-grid" id="word-chip-grid"></div>
+    </div>
+
+    <div style="height:16px"></div>
+    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:10px">Choose an activity</div>
+    <div class="activity-cards">
+      
+      <div class="act-card act-card-study" onclick="startStudy()" id="act-study">
+        <div>
+          <div class="act-icon">📖</div>
+          <div class="act-name">Study Words</div>
+          <div class="act-desc">Tap words to learn pronunciation &amp; meaning</div>
+          <div class="act-stars"><span class="star" id="star-study-0">★</span></div>
+        </div>
+        <div class="act-arr">›</div>
+      </div>
+      
+      <div class="act-card act-card-quiz" onclick="startQuiz()" id="act-quiz">
+        <div>
+          <div class="act-icon">🔤</div>
+          <div class="act-name">Quiz (A-B-C-D)</div>
+          <div class="act-desc">English ↔ Uzbek in both directions</div>
+          <div class="act-stars">
+            <span class="star" id="star-quiz-0">★</span>
+            <span class="star" id="star-quiz-1">★</span>
+            <span class="star" id="star-quiz-2">★</span>
+          </div>
+        </div>
+        <div class="act-arr">›</div>
+      </div>
+      
+      <div class="act-card act-card-type" onclick="startTyping()" id="act-type">
+        <div>
+          <div class="act-icon">⌨️</div>
+          <div class="act-name">Typing Challenge</div>
+          <div class="act-desc">See Uzbek → type the English word</div>
+          <div class="act-stars">
+            <span class="star" id="star-type-0">★</span>
+            <span class="star" id="star-type-1">★</span>
+            <span class="star" id="star-type-2">★</span>
+          </div>
+        </div>
+        <div class="act-arr">›</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:20px">
+      <button class="btn-ghost" style="font-size:12px;padding:6px 12px;color:var(--text3)" onclick="resetProgress()">↺ Reset all progress</button>
+    </div>
+  </div>
+</div>
+
+<!-- WORD DETAIL MODAL -->
+<div class="modal-overlay hidden" id="word-modal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="hideModal()">✕</button>
+    <div class="modal-word" id="modal-word"></div>
+    <div class="modal-meta">
+      <span class="modal-pos" id="modal-pos"></span>
+      <span class="modal-ipa" id="modal-ipa"></span>
+      <button class="modal-listen" onclick="speakModal()">▶ Listen</button>
+    </div>
+    <div class="modal-tr" id="modal-tr"></div>
+    <div class="modal-example" id="modal-example" ondblclick="speakModalExample()"></div>
+    <div class="modal-hint">👆 double-tap sentence to hear it</div>
+    <div class="modal-stars-line" id="modal-stars"></div>
+  </div>
+</div>
+
+<!-- STUDY SCREEN -->
+<div id="screen-study" class="screen">
+  <div class="screen-body">
+    <div class="study-top">
+      <button class="btn-ghost" style="padding:6px 12px;font-size:13px" onclick="showHome()">← Home</button>
+      <span style="font-size:13px;color:var(--text2)" id="study-seen">0 / 20 seen</span>
+      <button class="btn-primary" style="font-size:13px;padding:6px 14px" onclick="finishStudy()">Done ✓</button>
+    </div>
+    <div class="study-word-grid" id="study-word-grid"></div>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="screen-quiz" class="screen">
+  <div class="screen-body">
+    <div class="quiz-header">
+      <button class="btn-ghost" style="padding:6px 12px;font-size:13px" onclick="showHome()">← Home</button>
+      <span class="quiz-revision-badge" id="quiz-rev-badge">Round 1</span>
+    </div>
+    <div class="quiz-progress-bar"><div class="quiz-fill" id="quiz-fill" style="width:0%"></div></div>
+    <div id="quiz-prompt" class="quiz-prompt"></div>
+    <div id="quiz-word" class="quiz-word"></div>
+    <div class="options-grid" id="options-grid"></div>
+    <div class="quiz-bottom">
+      <div class="score-badge" id="quiz-score">Score: 0</div>
+      <button class="btn-primary" onclick="nextQuiz()" id="quiz-next-btn" style="display:none">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- TYPING SCREEN -->
+<div id="screen-type" class="screen">
+  <div class="screen-body">
+    <div class="quiz-header">
+      <button class="btn-ghost" style="padding:6px 12px;font-size:13px" onclick="showHome()">← Home</button>
+      <span class="quiz-revision-badge" id="type-rev-badge">Round 1</span>
+    </div>
+    <div class="quiz-progress-bar"><div class="quiz-fill" id="type-fill" style="width:0%"></div></div>
+    <div id="type-prompt" class="quiz-prompt">Type the English word for:</div>
+    <div id="type-word" class="quiz-word"></div>
+    <div class="type-input-row">
+      <input type="text" class="type-input" id="type-input" placeholder="Type here..." onkeydown="if(event.key==='Enter')checkType()">
+      <button class="btn-primary" onclick="checkType()">Check ✓</button>
+    </div>
+    <div class="type-feedback" id="type-feedback"></div>
+    <div class="quiz-bottom">
+      <div class="score-badge" id="type-score">Score: 0</div>
+      <button class="btn-primary" onclick="nextType()" id="type-next-btn" style="display:none">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const WORDS = [{"en":"anxious","tr":"xavotirlangn, tashvishlangan","ipa":"/ˈæŋkʃəs/","pos":"adj","example":"She feels anxious about her upcoming exam."},{"en":"awful","tr":"juda yomon","ipa":"/ˈɔfəl/","pos":"adj","example":"The movie was awful and I didn't enjoy it."},{"en":"consist","tr":"...dan tarkib topmoq","ipa":"/kənˈsɪst/","pos":"v","example":"The team will consist of five members from different departments."},{"en":"desire","tr":"xoxlamoq, istamoq","ipa":"/dɪˈzaɪər/","pos":"v","example":"She desires to travel the world very eagerly."},{"en":"eager","tr":"chanqoq, sabrsiz","ipa":"/ˈiɡər/","pos":"adj","example":"The kids are eager to open their Christmas presents."},{"en":"household","tr":"xonadon","ipa":"/ˈhaʊshoʊld/","pos":"n","example":"The average household income has increased significantly."},{"en":"intent","tr":"niyat, maqsad","ipa":"/ɪnˈtɛnt/","pos":"n","example":"It is clear that her intent was to help those in need."},{"en":"landscape","tr":"landshaft, manzara","ipa":"/ˈlændskeɪp/","pos":"n","example":"The beautiful landscape of the countryside is breathtaking."},{"en":"lift","tr":"ko'tarmoq","ipa":"/lɪft/","pos":"v","example":"Can you lift this heavy box for me please."},{"en":"load","tr":"yuklamoq","ipa":"/loʊd/","pos":"v","example":"The workers are loading the construction materials to the truck."},{"en":"lung","tr":"o'pka","ipa":"/lʌŋ/","pos":"n","example":"The doctor examined her lung to check for any damage."},{"en":"motion","tr":"ishora, harakat","ipa":"/ˈmoʊʃən/","pos":"n","example":"The company is in motion to expand its operations globally."},{"en":"pace","tr":"temp, sur'at","ipa":"/peɪs/","pos":"n","example":"The pace of the marathon was very challenging."},{"en":"polite","tr":"odobli, aql-xushli, muloyim","ipa":"/pəˈlaɪt/","pos":"adj","example":"The staff at the hotel were very polite and helpful."},{"en":"possess","tr":"egalik qilmoq, bor bo'lmoq","ipa":"/pəˈzɛs/","pos":"v","example":"She does not possess the skills required for the job."},{"en":"rapidly","tr":"juda tez","ipa":"/ˈræpɪdli/","pos":"adv","example":"The company is growing rapidly and expanding its services."},{"en":"remark","tr":"ta'kidlamoq","ipa":"/rɪˈmɑrk/","pos":"v","example":" The teacher remarked on how quickly the students were learning."},{"en":"seek","tr":"qidirmoq, izlamoq","ipa":"/siːk/","pos":"v","example":"I will seek advice from a professional before making a decision."},{"en":"shine","tr":"nur taratmoq/sochmoq","ipa":"/ʃaɪn/","pos":"v","example":"The sun will shine brightly in the clear sky today."},{"en":"spill","tr":"to'kmoq, to'kib yubormoq","ipa":"/spɪl/","pos":"v","example":"Be careful not to spill the coffee on your shirt."}];
+const TARGET_LANG = "Uzbek";
+const MIN_ATTEMPTS = 3;
+
+let state = {
+  studyDone: false,
+  quizRounds: 0,
+  typeRounds: 0,
+  wordSeen: {},      // {idx: true} — star after 1 study view
+  wordQuiz: {},      // {idx: true} — star after MIN_ATTEMPTS correct answers
+  wordType: {},      // {idx: true} — star after MIN_ATTEMPTS correct answers
+  wordQuizCount: {}, // {idx: N} — running correct count per word (quiz)
+  wordTypeCount: {}, // {idx: N} — running correct count per word (typing)
+};
+let studyIdx = 0;
+let quizQ = [], quizIdx = 0, quizRound = 0, quizScore = 0;
+let typeQ = [], typeIdx = 0, typeRound = 0, typeScore = 0;
+let isDark = false;
+
+function quizKey(){
+  // Build a unique key from all word English terms so different quizzes never share state
+  const sig=WORDS.map(w=>w.en).join('|');
+  let h=0;for(let i=0;i<sig.length;i++){h=((h<<5)-h+sig.charCodeAt(i))|0;}
+  return 'vq_state_'+Math.abs(h).toString(36)+'_'+WORDS.length;
+}
+function loadState(){
+  try{ const s=localStorage.getItem(quizKey()); if(s) state=JSON.parse(s); }catch(e){}
+}
+function saveState(){
+  try{ localStorage.setItem(quizKey(), JSON.stringify(state)); }catch(e){}
+}
+function resetProgress(){
+  if(!confirm('Reset all progress?'))return;
+  state={studyDone:false,quizRounds:0,typeRounds:0,wordSeen:{},wordQuiz:{},wordType:{},wordQuizCount:{},wordTypeCount:{}};
+  saveState(); updateHomeStars(); updateHomeProgress();
+}
+function toggleTheme(){
+  isDark=!isDark;
+  document.documentElement.setAttribute('data-theme',isDark?'dark':'');
+  document.getElementById('theme-btn').textContent=isDark?'☀':'🌙';
+}
+
+function updateHomeStars(){
+  const qs=id=>document.getElementById(id);
+  if(qs('star-study-0')) qs('star-study-0').className='star'+(state.studyDone?' earned':'');
+  for(let i=0;i<3;i++){
+    if(qs('star-quiz-'+i)) qs('star-quiz-'+i).className='star'+(i<state.quizRounds?' earned':'');
+    if(qs('star-type-'+i)) qs('star-type-'+i).className='star'+(i<state.typeRounds?' earned':'');
+  }
+}
+function updateHomeProgress(){
+  // Count words that have been mastered in each activity
+  const ws=Object.keys(state.wordSeen||{}).length;
+  const wq=Object.keys(state.wordQuiz||{}).length;
+  const wt=Object.keys(state.wordType||{}).length;
+  // Count how many activities are enabled
+  const acts=(true?1:0)+(true?1:0)+(true?1:0)||1;
+  // Total possible = words × number of activities
+  const totalPossible=WORDS.length*acts;
+  // Total done = sum of mastered words across enabled activities
+  const totalDone=(true?ws:0)+(true?wq:0)+(true?wt:0);
+  const pct=Math.round(totalDone/totalPossible*100);
+  // Display: how many words have been seen/mastered in at least one activity
+  const uniqueWords=Math.max(ws,wq,wt);
+  document.getElementById('home-prog-val').textContent=uniqueWords+' / '+WORDS.length;
+  document.getElementById('home-prog-fill').style.width=Math.min(100,pct)+'%';
+  document.getElementById('top-fill').style.width=Math.min(100,pct)+'%';
+}
+
+function buildWordChips(){
+  const grid=document.getElementById('word-chip-grid');
+  grid.innerHTML=WORDS.map((w,i)=>{
+    const ws=state.wordSeen||{};
+    const wq=state.wordQuiz||{};
+    const wt=state.wordType||{};
+    const s1=ws[i]?1:0;
+    const s2=wq[i]?1:0;
+    const s3=wt[i]?1:0;
+    return `<div class="word-star-row" onclick="openWordModal(${i})">
+      <span class="wsr-en">${w.en}</span>
+      <span class="wsr-stars">
+        <span class="wsr-star ${s1?'earned':''}" title="Studied">★</span>
+        <span class="wsr-star ${s2?'earned':''}" title="Quiz">★</span>
+        <span class="wsr-star ${s3?'earned':''}" title="Typing">★</span>
+      </span>
+    </div>`;
+  }).join('');
+}
+function toggleWordDetails(){
+  const p=document.getElementById('word-details-panel');
+  const b=document.getElementById('word-toggle-btn');
+  const open=p.style.display==='block';
+  p.style.display=open?'none':'block';
+  b.textContent=open?'▾ View word details':'▴ Hide word details';
+  if(!open) buildWordChips();
+}
+
+/* ---- WORD MODAL ---- */
+let modalIdx=0;
+function openWordModal(i, fromStudy=false){
+  modalIdx=i;
+  const w=WORDS[i];
+  document.getElementById('modal-word').textContent=w.en;
+  document.getElementById('modal-pos').textContent=w.pos||'n';
+  document.getElementById('modal-ipa').textContent=w.ipa?'['+w.ipa+']':'';
+  document.getElementById('modal-tr').textContent=w.tr;
+  const ex=w.example||'';
+  const hl=ex.replace(new RegExp('\b'+w.en+'\b','gi'),m=>`<span class="hl">${m}</span>`);
+  document.getElementById('modal-example').innerHTML=ex?hl:'<span style="color:var(--text3);font-style:italic">No example sentence</span>';
+  // stars
+  const ws=state.wordSeen||{};
+  const wq=state.wordQuiz||{};
+  const wt=state.wordType||{};
+  const starsHtml=[ws[i],wq[i],wt[i]].map(v=>`<span style="color:${v?'#f59f00':'#ccc'}">★</span>`).join('');
+  const label=ws[i]&&wq[i]&&wt[i]?'— keep practising!':ws[i]?'— keep going!':'— not yet studied';
+  document.getElementById('modal-stars').innerHTML=starsHtml+` <span style="font-size:13px;color:var(--text2)">${label}</span>`;
+  // only award study star if opened from study grid
+  if(fromStudy){
+    if(!state.wordSeen) state.wordSeen={};
+    state.wordSeen[i]=true;
+    saveState();
+  }
+  document.getElementById('word-modal').classList.remove('hidden');
+  speakModal();
+}
+function closeModal(e){if(e.target===document.getElementById('word-modal'))hideModal();}
+function hideModal(){document.getElementById('word-modal').classList.add('hidden');}
+function speakModal(){speakText(WORDS[modalIdx].en);}
+function speakModalExample(){speakText(WORDS[modalIdx].example||WORDS[modalIdx].en);}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function showHome(){hideModal();showScreen('screen-home');updateHomeStars();updateHomeProgress();if(document.getElementById('word-details-panel').style.display==='block')buildWordChips();}
+const id=x=>document.getElementById(x);
+
+/* ---- STUDY ---- */
+function startStudy(){
+  showScreen('screen-study');
+  renderStudyGrid();
+}
+function renderStudyGrid(){
+  const grid=document.getElementById('study-word-grid');
+  grid.innerHTML=WORDS.map((w,i)=>{
+    const seen=(state.wordSeen||{})[i];
+    return `<div class="study-word-card" onclick="openStudyWord(${i})" style="${seen?'opacity:.75':''}">
+      <div class="swc-en">${w.en}</div>
+      <div class="swc-tr">${w.tr}</div>
+      <div class="swc-stars">
+        <span class="swc-star ${seen?'earned':''}">★</span>
+      </div>
+    </div>`;
+  }).join('');
+  const seenCount=Object.keys(state.wordSeen||{}).length;
+  document.getElementById('study-seen').textContent=seenCount+' / '+WORDS.length+' seen';
+}
+function openStudyWord(i){
+  if(!state.wordSeen) state.wordSeen={};
+  state.wordSeen[i]=true;
+  saveState();
+  openWordModal(i, true);
+  // re-render grid to update star
+  if(document.getElementById('screen-study').classList.contains('active')) renderStudyGrid();
+}
+function finishStudy(){
+  state.studyDone=true;
+  saveState();
+  showComplete('study');
+}
+
+/* ---- QUIZ ---- */
+function startQuiz(){
+  quizRound++;quizScore=0;
+  quizQ=shuffleArr([...WORDS].map((w,i)=>({...w,_idx:i})));quizIdx=0;
+  showScreen('screen-quiz');renderQuiz();
+}
+function renderQuiz(){
+  const w=quizQ[quizIdx];
+  const dir=Math.random()>0.5;
+  const prompt=dir?'What is the '+TARGET_LANG+' for:':'What is the English word for:';
+  const answer=dir?w.tr:w.en;
+  const distractors=quizQ.filter((_,i)=>i!==quizIdx).sort(()=>Math.random()-.5).slice(0,3).map(x=>dir?x.tr:x.en);
+  const opts=shuffleArr([answer,...distractors]);
+  id('quiz-prompt').textContent=prompt;
+  id('quiz-word').textContent=dir?w.en:w.tr;
+  id('quiz-fill').style.width=((quizIdx/WORDS.length)*100)+'%';
+  id('quiz-rev-badge').textContent='Round '+quizRound+(quizRound>MIN_ATTEMPTS?' 🔄':'');
+  id('quiz-score').textContent='Score: '+quizScore;
+  id('quiz-next-btn').style.display='none';
+  const grid=id('options-grid');
+  grid.innerHTML=opts.map((o,i)=>`<button class="opt" onclick="selectOpt(this,'${escQ(o)}','${escQ(answer)}',${w._idx})" data-val="${escQ(o)}"><span class="opt-letter">${String.fromCharCode(65+i)}</span>${o}</button>`).join('');
+}
+function escQ(s){return s.replace(/'/g,"\\'").replace(/"/g,'&quot;');}
+function selectOpt(btn,chosen,answer,wordIdx){
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  const correct=chosen===answer;
+  if(correct){
+    btn.classList.add('correct');quizScore++;
+    if(!state.wordQuizCount) state.wordQuizCount={};
+    state.wordQuizCount[wordIdx]=(state.wordQuizCount[wordIdx]||0)+1;
+    if(state.wordQuizCount[wordIdx]>=MIN_ATTEMPTS){
+      if(!state.wordQuiz) state.wordQuiz={};
+      state.wordQuiz[wordIdx]=true;
+    }
+    saveState();
+    // play the English word audio on correct answer
+    setTimeout(()=>speakText(WORDS[wordIdx].en), 150);
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.opt').forEach(b=>{if(b.dataset.val===answer)b.classList.add('correct');});
+  }
+  id('quiz-score').textContent='Score: '+quizScore;
+  id('quiz-next-btn').style.display='';
+}
+function nextQuiz(){
+  quizIdx++;
+  if(quizIdx>=WORDS.length){
+    if(quizRound>=MIN_ATTEMPTS) state.quizRounds=Math.max(state.quizRounds,MIN_ATTEMPTS);
+    else state.quizRounds=Math.max(state.quizRounds,quizRound);
+    saveState();showComplete('quiz');
+  }else renderQuiz();
+}
+
+/* ---- TYPING ---- */
+function startTyping(){
+  typeRound++;typeScore=0;
+  typeQ=shuffleArr([...WORDS].map((w,i)=>({...w,_idx:i})));typeIdx=0;
+  showScreen('screen-type');renderType();
+}
+function renderType(){
+  const w=typeQ[typeIdx];
+  id('type-word').textContent=w.tr;
+  id('type-fill').style.width=((typeIdx/WORDS.length)*100)+'%';
+  id('type-rev-badge').textContent='Round '+typeRound;
+  id('type-score').textContent='Score: '+typeScore;
+  id('type-input').value='';
+  id('type-input').className='type-input';
+  id('type-feedback').textContent='';
+  id('type-feedback').className='type-feedback';
+  id('type-next-btn').style.display='none';
+  id('type-input').disabled=false;
+  id('type-input').focus();
+}
+function checkType(){
+  const w=typeQ[typeIdx];
+  const val=id('type-input').value.trim().toLowerCase();
+  const correct=w.en.toLowerCase();
+  if(!val)return;
+  id('type-input').disabled=true;
+  if(val===correct){
+    id('type-input').className='type-input correct';
+    id('type-feedback').textContent='✓ Correct!';
+    id('type-feedback').className='type-feedback correct';
+    typeScore++;
+    if(!state.wordTypeCount) state.wordTypeCount={};
+    state.wordTypeCount[w._idx]=(state.wordTypeCount[w._idx]||0)+1;
+    if(state.wordTypeCount[w._idx]>=MIN_ATTEMPTS){
+      if(!state.wordType) state.wordType={};
+      state.wordType[w._idx]=true;
+    }
+    saveState();
+    // play the English word audio on correct answer
+    setTimeout(()=>speakText(w.en), 150);
+  }else{
+    id('type-input').className='type-input wrong';
+    id('type-feedback').textContent='✗ The answer is: '+w.en;
+    id('type-feedback').className='type-feedback wrong';
+  }
+  id('type-score').textContent='Score: '+typeScore;
+  id('type-next-btn').style.display='';
+}
+function nextType(){
+  typeIdx++;
+  if(typeIdx>=WORDS.length){
+    if(typeRound>=MIN_ATTEMPTS) state.typeRounds=Math.max(state.typeRounds,MIN_ATTEMPTS);
+    else state.typeRounds=Math.max(state.typeRounds,typeRound);
+    saveState();showComplete('type');
+  }else renderType();
+}
+
+/* ---- COMPLETE ---- */
+function showComplete(activity){
+  let msg='';
+  if(activity==='study'){msg='Study complete! ✅ All words reviewed.';}
+  else if(activity==='quiz'){const pct=Math.round(quizScore/WORDS.length*100);msg='Quiz done! Score: '+pct+'%';}
+  else{const pct=Math.round(typeScore/WORDS.length*100);msg='Typing done! Score: '+pct+'%';}
+  const pct=activity==='study'?100:activity==='quiz'?Math.round(quizScore/WORDS.length*100):Math.round(typeScore/WORDS.length*100);
+  showScreen('screen-home');
+  updateHomeStars();updateHomeProgress();
+  if(document.getElementById('word-details-panel').style.display==='block') buildWordChips();
+  if(pct>=80) launchConfetti();
+  // show brief toast-like banner
+  const banner=document.createElement('div');
+  banner.style.cssText='position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;padding:12px 24px;border-radius:12px;font-weight:600;font-size:15px;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.2)';
+  banner.textContent=(pct>=80?'🎉 ':'✅ ')+msg;
+  document.body.appendChild(banner);
+  setTimeout(()=>banner.remove(),3000);
+}
+
+/* ---- SPEECH (American English) ---- */
+function speakText(text){
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US';
+  // prefer an American voice if available
+  const voices=window.speechSynthesis.getVoices();
+  const american=voices.find(v=>v.lang==='en-US'&&/samantha|alex|zira|david|mark/i.test(v.name))||voices.find(v=>v.lang==='en-US');
+  if(american) u.voice=american;
+  window.speechSynthesis.speak(u);
+}
+
+/* ---- CONFETTI ---- */
+function launchConfetti(){
+  const canvas=document.createElement('canvas');
+  canvas.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999';
+  document.body.appendChild(canvas);
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  const pieces=Array.from({length:120},()=>({x:Math.random()*canvas.width,y:-20,vx:(Math.random()-.5)*4,vy:Math.random()*5+2,color:['#3b5bdb','#2f9e44','#f59f00','#e03131','#7c5cbf'][Math.floor(Math.random()*5)],r:Math.random()*6+4,rot:Math.random()*360,rv:(Math.random()-.5)*6}));
+  let t=0;
+  function frame(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.rot+=p.rv;p.vy+=0.07;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);ctx.fillStyle=p.color;ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r);ctx.restore();});
+    t++;if(t<180)requestAnimationFrame(frame);else document.body.removeChild(canvas);
+  }
+  requestAnimationFrame(frame);
+}
+
+function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---- INIT ---- */
+loadState();updateHomeStars();updateHomeProgress();
+</script>
+</body>
+</html>
